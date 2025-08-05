@@ -1,0 +1,3786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUME Enterprise - Financial Management Platform</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏦</text></svg>">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+   <style>
+        /* --- Enhanced CSS Variables for Professional Theme --- */
+        :root {
+            /* Professional Color Palette */
+            --primary-color: #1a365d;
+            --primary-light: #2d5a87;
+            --primary-dark: #0f2a44;
+            --secondary-color: #2d3748;
+            --accent-color: #e53e3e;
+            --accent-light: #fc8181;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --info-color: #3182ce;
+            --danger-color: #e53e3e;
+            
+            /* Enhanced Gradients */
+            --primary-gradient: linear-gradient(135deg, #1a365d 0%, #2d5a87 50%, #4299e1 100%);
+            --secondary-gradient: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+            --accent-gradient: linear-gradient(135deg, #e53e3e 0%, #fc8181 100%);
+            --success-gradient: linear-gradient(135deg, #38a169 0%, #68d391 100%);
+            --warning-gradient: linear-gradient(135deg, #d69e2e 0%, #f6e05e 100%);
+            --info-gradient: linear-gradient(135deg, #3182ce 0%, #63b3ed 100%);
+            
+            /* Professional Backgrounds */
+            --light-bg: linear-gradient(135deg, #f7fafc 0%, #edf2f7 50%, #e2e8f0 100%);
+            --dark-bg: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #4a5568 100%);
+            --glass-light: rgba(255, 255, 255, 0.95);
+            --glass-dark: rgba(26, 32, 44, 0.95);
+            
+            /* Enhanced Cards */
+            --light-card: #ffffff;
+            --dark-card: #2d3748;
+            --card-hover-light: rgba(255, 255, 255, 0.98);
+            --card-hover-dark: rgba(45, 55, 72, 0.98);
+            
+            /* Professional Typography */
+            --light-text: #1a202c;
+            --dark-text: #f7fafc;
+            --text-muted-light: #718096;
+            --text-muted-dark: #a0aec0;
+            
+            /* Enhanced Borders */
+            --light-border: #e2e8f0;
+            --dark-border: #4a5568;
+            --border-hover-light: #cbd5e0;
+            --border-hover-dark: #718096;
+            
+            /* Professional Shadows */
+            --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Animation & Transitions */
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius-sm: 8px;
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 24px;
+            
+            /* Default theme variables */
+            --bg-color: var(--light-bg);
+            --card-color: var(--light-card);
+            --card-hover-color: var(--card-hover-light);
+            --text-color: var(--light-text);
+            --text-muted: var(--text-muted-light);
+            --border-color: var(--light-border);
+            --border-hover: var(--border-hover-light);
+            --glass-bg: var(--glass-light);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: var(--dark-bg);
+            --card-color: var(--dark-card);
+            --card-hover-color: var(--card-hover-dark);
+            --text-color: var(--dark-text);
+            --text-muted: var(--text-muted-dark);
+            --border-color: var(--dark-border);
+            --border-hover: var(--border-hover-dark);
+            --glass-bg: var(--glass-dark);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        * { 
+            box-sizing: border-box; 
+        }
+        
+        body {
+             background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            transition: all var(--transition-normal);
+            overflow-x: hidden;
+            padding: 2rem;
+            margin: 0;
+            min-height: 100vh;
+            font-size: 15px;
+            letter-spacing: -0.01em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+         h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-color);
+            margin-bottom: 0.75rem;
+        }
+        h1 { font-size: 2.5rem; font-weight: 800; }
+        h2 { font-size: 2rem; font-weight: 700; }
+        h3 { font-size: 1.75rem; font-weight: 700; }
+        h4 { font-size: 1.5rem; font-weight: 600; }
+        h5 { font-size: 1.25rem; font-weight: 600; }
+        h6 { font-size: 1.125rem; font-weight: 600; }
+
+.text-muted {
+            color: var(--text-muted) !important;
+            font-weight: 400;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .section { 
+            display: none; 
+        }
+        
+        .section.active { 
+            display: block; 
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        @keyframes fadeInUp { 
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.98); 
+            } 
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            } 
+        }
+        
+        .fade-in { 
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .card {
+           background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+            margin-bottom: 1.5rem;
+            padding: 0;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+        
+        .card:hover { 
+              transform: translateY(-2px) scale(1.01);
+            box-shadow: var(--shadow-xl);
+            background: var(--card-hover-color);
+            border-color: var(--border-hover);
+        }
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card-header { 
+        background: linear-gradient(135deg, var(--card-color) 0%, rgba(26, 54, 93, 0.02) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2rem;
+            margin: 0;
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+            position: relative;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+        
+        .card-title { 
+            margin-bottom: 0; 
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text-color);
+            letter-spacing: -0.01em;
+        }
+
+        
+        .feature-panel {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all var(--transition-normal);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+         .feature-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+            z-index: 0;
+        }
+        
+        .feature-panel:hover { 
+             transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+            border-color: var(--primary-color);
+        }
+        .feature-panel > * {
+            position: relative;
+            z-index: 1;
+        }
+         .feature-panel:hover::before {
+            opacity: 0.05;
+        }
+
+         .feature-panel:hover .feature-icon {
+            transform: scale(1.1);
+            color: var(--primary-color);
+        }
+
+        .feature-panel:hover .feature-title,
+        .feature-panel:hover .feature-description {
+            color: var(--text-color);
+        }
+
+
+       .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all var(--transition-normal);
+            display: block;
+        }
+        
+        .feature-title { 
+            font-size: 1.375rem; 
+            font-weight: 700; 
+            margin-bottom: 1rem; 
+            color: var(--text-color); 
+            letter-spacing: -0.02em;
+        }
+        
+        .feature-description { 
+            color: var(--text-muted); 
+            line-height: 1.6; 
+            font-size: 1rem;
+        }
+        
+         /* --- Enhanced Status Badges --- */
+        .status-badge {
+            padding: 0.625rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid transparent;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .status-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .status-badge:hover::before {
+            left: 100%;
+        }
+        
+        .status-completed { 
+            background: var(--success-gradient); 
+            color: white; 
+            border-color: var(--success-color);
+        }
+        .status-pending { 
+            background: var(--warning-gradient); 
+            color: white; 
+            border-color: var(--warning-color);
+        }
+        .status-processing { 
+            background: var(--info-gradient); 
+            color: white; 
+            border-color: var(--info-color);
+        }
+        .status-failed { 
+            background: var(--accent-gradient); 
+            color: white; 
+            border-color: var(--danger-color);
+        }
+        .status-cancelled { 
+            background: var(--secondary-gradient); 
+            color: white; 
+            border-color: var(--secondary-color);
+            opacity: 0.8; 
+        }
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-container::before {
+             content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(ellipse at top left, rgba(26, 54, 93, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, transparent 0%, rgba(26, 54, 93, 0.05) 50%, transparent 100%);
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        .auth-card {
+             background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--border-radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-2xl);
+            width: 100%;
+            max-width: 500px;
+            z-index: 2;
+            position: relative;
+        }
+        .auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--border-radius-xl);
+    padding: 1px;
+    background: var(--primary-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: exclude;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0.3;
+    pointer-events: none; /* Add this line */
+}
+        
+ .form-label { 
+            font-weight: 600; 
+            margin-bottom: 0.75rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .form-control, .form-select {
+            background: var(--card-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 0.875rem 1.25rem;
+            transition: all var(--transition-normal);
+            color: var(--text-color);
+            font-size: 0.95rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-xs);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(26, 54, 93, 0.15), var(--shadow-md);
+            background: var(--card-hover-color);
+            outline: none;
+            transform: translateY(-1px);
+        }
+        
+        .form-control::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .input-group .form-control {
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+        }
+
+        .input-group-text {
+            background: var(--card-color);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-color);
+            font-weight: 600;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            padding: 0.875rem 1.25rem;
+        }
+        
+        
+          /* --- Professional Buttons --- */
+        .btn {
+            border-radius: var(--border-radius);
+            padding: 0.875rem 1.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.01em;
+            transition: all var(--transition-normal);
+            border: 1.5px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-transform: none;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-gradient);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-secondary {
+            background: transparent;
+            color: var(--text-color);
+            border-color: var(--border-color);
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .btn.loading::after {
+            content: "";
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            margin-left: 0.5rem;
+            vertical-align: text-bottom;
+            border: 0.2em solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spinner-border 0.75s linear infinite;
+        }
+        
+        @keyframes spinner-border { 
+            to { transform: rotate(360deg); } 
+        }
+        
+        /* --- Enhanced Navigation --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            padding: 1rem 0;
+            transition: all var(--transition-normal);
+        }
+        
+        .nav-link {
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 0.875rem 1.25rem;
+            border-radius: var(--border-radius);
+            margin: 0 0.25rem;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(26, 54, 93, 0.1);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .nav-link:hover::before, .nav-link.active::before {
+            width: 100%;
+        }
+        
+        /* --- Enhanced Theme Toggle --- */
+        .theme-toggle {
+            position: fixed;
+            top: 90px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            color: var(--text-color);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: var(--shadow-xl);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* --- Professional Indicators --- */
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--success-gradient);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 0.025em;
+            animation: pulse 3s infinite;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--success-color);
+        }
+        
+        @keyframes pulse { 
+            0%, 100% { opacity: 1; transform: scale(1); } 
+            50% { opacity: 0.9; transform: scale(1.02); } 
+        }
+        
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes blink { 
+            0%, 100% { opacity: 1; } 
+            50% { opacity: 0.3; } 
+        }
+        
+        /* --- Enhanced Tables --- */
+        .table {
+            color: var(--text-color);
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--card-color) 0%, rgba(26, 54, 93, 0.05) 100%);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.025em;
+            text-transform: uppercase;
+            padding: 1.25rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .table tbody tr {
+            transition: all var(--transition-fast);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table tbody tr:hover {
+            background: var(--card-hover-color);
+            transform: scale(1.005);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .table td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-responsive {
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        /* --- Enhanced Modals --- */
+        .modal-content {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-2xl);
+            backdrop-filter: blur(25px);
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            border-bottom: none;
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+            padding: 1.5rem 2rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* --- Enhanced Alerts --- */
+        .alert {
+            border-radius: var(--border-radius);
+            border: 1px solid transparent;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, rgba(56, 161, 105, 0.1) 0%, rgba(104, 211, 145, 0.05) 100%);
+            border-color: rgba(56, 161, 105, 0.2);
+            color: var(--success-color);
+        }
+
+        .alert-info {
+            background: linear-gradient(135deg, rgba(49, 130, 206, 0.1) 0%, rgba(99, 179, 237, 0.05) 100%);
+            border-color: rgba(49, 130, 206, 0.2);
+            color: var(--info-color);
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, rgba(214, 158, 46, 0.1) 0%, rgba(246, 224, 94, 0.05) 100%);
+            border-color: rgba(214, 158, 46, 0.2);
+            color: var(--warning-color);
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, rgba(229, 62, 62, 0.1) 0%, rgba(252, 129, 129, 0.05) 100%);
+            border-color: rgba(229, 62, 62, 0.2);
+            color: var(--danger-color);
+        }
+        
+        /* --- Enhanced Toast --- */
+        .toast {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-xl);
+            color: var(--text-color);
+            border-radius: var(--border-radius-lg);
+            backdrop-filter: blur(20px);
+        }
+        
+        .toast-header {
+            background: rgba(26, 54, 93, 0.05);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+            padding: 1rem 1.5rem;
+        }
+
+        .toast-body {
+            padding: 1.25rem 1.5rem;
+            font-weight: 500;
+        }
+        
+        /* --- Professional File Upload --- */
+        .file-attachment {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            background: linear-gradient(135deg, var(--card-color) 0%, rgba(26, 54, 93, 0.02) 100%);
+            color: var(--text-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-attachment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .file-attachment > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .file-attachment:hover {
+            background: var(--card-hover-color);
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .file-attachment:hover::before {
+            opacity: 0.05;
+        }
+        
+        .file-attachment i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            transition: all var(--transition-normal);
+        }
+
+        .file-attachment:hover i {
+            transform: scale(1.1);
+            color: var(--primary-dark);
+        }
+        
+        /* --- Enhanced Value Banner --- */
+        .value-banner {
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.075em;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* --- Enhanced Security Badge --- */
+        .security-badge {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 1rem;
+            box-shadow: var(--shadow-lg);
+            color: var(--text-color);
+            transition: all var(--transition-normal);
+        }
+
+        .security-badge:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .security-badge i {
+            font-size: 1.5rem;
+            color: var(--success-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* --- Enhanced Pagination --- */
+        .pagination .page-link {
+            color: var(--text-color);
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            margin: 0 0.125rem;
+            border-radius: var(--border-radius);
+            transition: all var(--transition-fast);
+            font-weight: 500;
+        }
+
+        .pagination .page-link:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .pagination .page-item.active .page-link {
+            background: var(--primary-gradient);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pagination .page-item.disabled .page-link {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        /* --- Enhanced Dropdowns --- */
+        .dropdown-menu {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-xl);
+            backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item {
+            color: var(--text-color);
+            padding: 0.75rem 1.25rem;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            border: none;
+            background: none;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .dropdown-divider {
+            border-color: var(--border-color);
+            margin: 0.5rem 0;
+        }
+        
+        /* --- Enhanced Badges --- */
+        .badge {
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: 50px;
+            letter-spacing: 0.025em;
+            border: 1px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .badge.bg-primary {
+            background: var(--primary-gradient) !important;
+            border-color: var(--primary-color);
+        }
+
+        .badge.bg-success {
+            background: var(--success-gradient) !important;
+            border-color: var(--success-color);
+        }
+
+        .badge.bg-info {
+            background: var(--info-gradient) !important;
+            border-color: var(--info-color);
+        }
+
+        .badge.bg-warning {
+            background: var(--warning-gradient) !important;
+            border-color: var(--warning-color);
+        }
+
+        .badge.bg-danger {
+            background: var(--accent-gradient) !important;
+            border-color: var(--danger-color);
+        }
+
+        .badge.bg-secondary {
+            background: var(--secondary-gradient) !important;
+            border-color: var(--secondary-color);
+        }
+        
+        /* --- Enhanced Grid Layout --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+        
+        /* --- Enhanced Responsive Design --- */
+        @media (max-width: 992px) {
+            body {
+                padding: 1rem;
+            }
+
+            .auth-card {
+                padding: 2rem;
+            }
+
+            .card-body {
+                padding: 1.5rem;
+            }
+
+            .theme-toggle {
+                right: 20px;
+                top: 80px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .security-badge {
+                right: 20px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 0.5rem;
+                font-size: 14px;
+            }
+
+            .header {
+                padding: 0.75rem 0;
+            }
+
+            .nav-link {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
+
+            .card-body {
+                padding: 1.25rem;
+            }
+
+            .auth-card {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* --- Print Styles --- */
+        @media print {
+            .no-print { 
+                display: none !important; 
+            }
+            
+            body { 
+                background: white !important; 
+                color: black !important; 
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .card { 
+                border: 1px solid #000 !important; 
+                box-shadow: none !important; 
+                margin-bottom: 1rem !important;
+                break-inside: avoid;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                color: #000 !important;
+                break-after: avoid;
+            }
+
+            .table {
+                font-size: 10pt;
+            }
+
+            .table thead th {
+                background: #f0f0f0 !important;
+                color: #000 !important;
+            }
+        }
+        
+        /* --- Enhanced Type Fields --- */
+        .type-fields { 
+            display: none; 
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .type-fields.show {
+            display: block;
+        }
+        
+        /* --- Enhanced Form Checks --- */
+        .form-check-input {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.125rem;
+            margin-right: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 0.375rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(26, 54, 93, 0.15);
+        }
+
+        .form-check-label {
+            font-weight: 500;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        
+        /* --- Enhanced List Groups --- */
+        .list-group-item {
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 1rem 1.25rem;
+            transition: all var(--transition-fast);
+            font-weight: 500;
+        }
+
+        .list-group-item:hover {
+            background: var(--card-hover-color);
+            border-color: var(--border-hover);
+        }
+
+        .list-group-item:first-child {
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .list-group-item:last-child {
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+        
+        /* --- Enhanced Focus States --- */
+        *:focus {
+            outline: 2px solid rgba(26, 54, 93, 0.5);
+            outline-offset: 2px;
+        }
+
+        .btn:focus,
+        .form-control:focus,
+        .form-select:focus {
+            outline: none;
+        }
+        
+        /* --- Enhanced Loading States --- */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 32, 44, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loading-spinner {
+            width: 3rem;
+            height: 3rem;
+            border: 0.375rem solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* --- Enhanced Scroll Bars --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--card-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+            transition: background var(--transition-fast);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        /* Firefox scrollbar */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--card-color);
+        }
+        
+        /* --- Enhanced Error States --- */
+        .is-invalid {
+            border-color: var(--danger-color) !important;
+            box-shadow: 0 0 0 0.25rem rgba(229, 62, 62, 0.15) !important;
+        }
+
+        .invalid-feedback {
+            color: var(--danger-color);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+        
+        /* --- Enhanced Tooltips --- */
+        .tooltip {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .tooltip-inner {
+            background: var(--card-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            padding: 0.75rem 1rem;
+            max-width: 200px;
+        }
+
+        .tooltip.bs-tooltip-top .tooltip-arrow::before {
+            border-top-color: var(--border-color);
+        }
+
+        .tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+            border-bottom-color: var(--border-color);
+        }
+
+        .tooltip.bs-tooltip-start .tooltip-arrow::before {
+            border-left-color: var(--border-color);
+        }
+
+        .tooltip.bs-tooltip-end .tooltip-arrow::before {
+            border-right-color: var(--border-color);
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Value Proposition Banner -->
+    <div class="value-banner no-print"><i class="fas fa-shield-alt me-2"></i>ENTERPRISE-GRADE FINANCIAL MANAGEMENT • SOC2 COMPLIANT • 99.9% UPTIME SLA</div>
+
+    <!-- Header Navigation -->
+    <header class="header no-print">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <h3 class="mb-0 me-4"><i class="fas fa-cube text-primary me-2"></i>LUME</h3>
+                    <nav class="d-none d-md-flex">
+                        <a class="nav-link active" href="#" onclick="showMainSection('dashboard-section'); return false;"><i class="fas fa-chart-line me-1"></i> Dashboard</a>
+                        <a class="nav-link" href="#" onclick="showMainSection('transactions-section'); return false;"><i class="fas fa-exchange-alt me-1"></i> Transactions</a>
+                        <a class="nav-link" href="#" onclick="showAddTransaction(); return false;"><i class="fas fa-plus-circle me-1"></i> New</a>
+                        <a class="nav-link" href="#" onclick="showMainSection('reports-section'); return false;"><i class="fas fa-chart-bar me-1"></i> Reports</a>
+                        <a class="nav-link" href="#" onclick="showMainSection('collaboration-section'); return false;"><i class="fas fa-users me-1"></i> Team</a>
+                        <a class="nav-link" href="#" onclick="showMainSection('enterprise-section'); return false;"><i class="fas fa-cogs me-1"></i> Settings</a>
+                    </nav>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="live-indicator me-3"><span class="live-dot"></span> Live</span>
+                    <div class="dropdown me-3">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i> <span id="current-user-display">Admin</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="showMainSection('profile-section'); return false;"><i class="fas fa-user me-2"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showMainSection('user-management-section'); return false;"><i class="fas fa-users-cog me-2"></i> User Management</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle no-print" onclick="toggleTheme()">
+        <i id="theme-icon" class="fas fa-moon"></i>
+    </div>
+
+    <!-- Security Badge -->
+    <div class="security-badge no-print">
+        <div class="text-center">
+            <i class="fas fa-shield-check text-success mb-1"></i>
+            <div style="font-size: 0.75rem; font-weight: 600;">256-BIT SSL</div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3 no-print" style="z-index: 1100;">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="fas fa-info-circle text-primary me-2"></i>
+                <strong class="me-auto">LUME Enterprise</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toast-message"></div>
+        </div>
+    </div>
+
+    <!-- Login Section -->
+    <div id="login-section" class="section active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold"><i class="fas fa-cube text-primary me-2"></i>LUME Enterprise</h2>
+                    <p class="text-muted">Secure Financial Management Platform</p>
+                </div>
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember-me">
+                        <label class="form-check-label" for="remember-me">Keep me signed in (Enterprise SSO)</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-4"><i class="fas fa-lock me-2"></i>Secure Enterprise Login</button>
+                    <div class="text-center">
+                        <a href="#" onclick="showSection('register-section')" class="text-decoration-none text-primary"><i class="fas fa-building me-1"></i>Enterprise Setup</a>
+                        <span class="mx-3">|</span>
+                        <a href="#" class="text-decoration-none text-primary"><i class="fas fa-question-circle me-1"></i>Need Help?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Section -->
+    <div id="register-section" class="section">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold"><i class="fas fa-user-plus text-primary me-2"></i>Enterprise Registration</h2>
+                    <p class="text-muted">Activate your LUME Enterprise license</p>
+                </div>
+                <form id="register-form">
+                    <div class="mb-3">
+                        <label for="reg-company" class="form-label">Company Name</label>
+                        <input type="text" class="form-control" id="reg-company" placeholder="Your Company Name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reg-license" class="form-label">Enterprise License Key</label>
+                        <input type="text" class="form-control" id="reg-license" placeholder="LUME-ENT-XXXX-XXXX-XXXX" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reg-username" class="form-label">Admin Username</label>
+                        <input type="text" class="form-control" id="reg-username" placeholder="admin_username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reg-password" class="form-label">Admin Password</label>
+                        <input type="password" class="form-control" id="reg-password" placeholder="Secure password" required>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-building me-2"></i>Activate Enterprise License</button>
+                    </div>
+                    <div class="text-center">
+                        <p class="mb-0">Already have an account? <a href="#" onclick="showSection('login-section'); return false;">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="section">
+        <div class="container-fluid">
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="section active">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="mb-0 fw-bold"><i class="fas fa-chart-line me-2"></i>Enterprise Dashboard</h2>
+                            <p class="text-muted">Real-time financial overview and analytics</p>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-exchange-alt fa-2x text-primary mb-3"></i>
+                                    <h6 class="card-subtitle mb-2 text-muted">Total Transactions</h6>
+                                    <h3 class="card-title mb-0" id="dashboard-total-transactions">0</h3>
+                                    <p class="card-text text-success"><i class="fas fa-arrow-up me-1"></i> 12% from last month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-check-circle fa-2x text-success mb-3"></i>
+                                    <h6 class="card-subtitle mb-2 text-muted">Completed</h6>
+                                    <h3 class="card-title mb-0" id="dashboard-completed-transactions">0</h3>
+                                    <p class="card-text text-success"><i class="fas fa-check-circle me-1"></i> High completion rate</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-clock fa-2x text-warning mb-3"></i>
+                                    <h6 class="card-subtitle mb-2 text-muted">Pending</h6>
+                                    <h3 class="card-title mb-0" id="dashboard-pending-transactions">0</h3>
+                                    <p class="card-text text-warning"><i class="fas fa-clock me-1"></i> Requires attention</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-dollar-sign fa-2x text-info mb-3"></i>
+                                    <h6 class="card-subtitle mb-2 text-muted">Total Value (USD)</h6>
+                                    <h3 class="card-title mb-0" id="dashboard-total-value">$0</h3>
+                                    <p class="card-text text-info"><i class="fas fa-dollar-sign me-1"></i> All-time volume</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-lg-8 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Transaction Volume (Last 30 Days)</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="volumeChart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-globe-americas me-2"></i>Global Distribution</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="distributionChart" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="activity-feed">
+                                        <!-- Activity feed will be populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Risk Alerts</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-shield-check me-2"></i><strong>All Clear</strong><br>No risk alerts detected
+                                    </div>
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i><strong>System Health</strong><br>99.97% uptime this month
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div id="transactions-section" class="section">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12 d-flex justify-content-between align-items-center">
+                            <div>
+                                <h2 class="mb-0 fw-bold"><i class="fas fa-exchange-alt me-2"></i>Enterprise Transactions</h2>
+                                <p class="text-muted mb-0">Manage and monitor all financial activities</p>
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-primary dropdown-toggle" type="button" id="addTransactionDropdown" data-bs-toggle="dropdown">
+                                    <i class="fas fa-plus me-2"></i>New Transaction
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#" onclick="showAddTransaction('MTS')"><i class="fas fa-money-bill-transfer me-2"></i>Money Transfer (MTS)</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="showAddTransaction('Cheque')"><i class="fas fa-money-check me-2"></i>Bank Cheque</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="showAddTransaction('Forex Trade')"><i class="fas fa-chart-line me-2"></i>Forex Trade</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="showAddTransaction('Company Receipt')"><i class="fas fa-receipt me-2"></i>Company Receipt</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="showAddTransaction('Other')"><i class="fas fa-ellipsis-h me-2"></i>Other</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-2">
+                                    <label class="form-label">Type</label>
+                                    <select class="form-select" id="filter-type" onchange="applyFilters()">
+                                        <option value="">All Types</option>
+                                        <option value="MTS">Money Transfer</option>
+                                        <option value="Cheque">Bank Cheque</option>
+                                        <option value="Forex Trade">Forex Trade</option>
+                                        <option value="Company Receipt">Company Receipt</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Status</label>
+                                    <select class="form-select" id="filter-status" onchange="applyFilters()">
+                                        <option value="">All Status</option>
+                                        <option value="Completed">Completed</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Processing">Processing</option>
+                                        <option value="Failed">Failed</option>
+                                        <option value="Cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Currency</label>
+                                    <select class="form-select" id="filter-currency" onchange="applyFilters()">
+                                        <option value="">All Currencies</option>
+                                        <option value="USD">USD</option>
+                                        <option value="EUR">EUR</option>
+                                        <option value="GBP">GBP</option>
+                                        <option value="JPY">JPY</option>
+                                        <option value="KES">KES</option>
+                                        <option value="UGX">UGX</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">From Date</label>
+                                    <input type="date" class="form-control" id="filter-from-date" onchange="applyFilters()">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">To Date</label>
+                                    <input type="date" class="form-control" id="filter-to-date" onchange="applyFilters()">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Amount</label>
+                                    <select class="form-select" id="filter-amount" onchange="applyFilters()">
+                                        <option value="">All Amounts</option>
+                                        <option value="<1000">< $1,000</option>
+                                        <option value="1000-10000">$1,000 - $10,000</option>
+                                        <option value="10000-100000">$10,000 - $100,000</option>
+                                        <option value=">100000">> $100,000</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                        <input type="text" class="form-control" id="search-input" placeholder="Search transactions..." oninput="applyFilters()">
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <button class="btn btn-outline-primary me-2" onclick="saveFilterPreset()"><i class="fas fa-save me-2"></i>Save Filter</button>
+                                    <button class="btn btn-outline-secondary" onclick="exportTransactions()"><i class="fas fa-file-export me-2"></i>Export CSV</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Description</th>
+                                            <th>Amount</th>
+                                            <th>Currency</th>
+                                            <th>USD Value</th>
+                                            <th>Status</th>
+                                            <th>Reference</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactions-table-body">
+                                        <!-- Transactions will be populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <div>
+                                    <select class="form-select form-select-sm d-inline-block w-auto" id="items-per-page" onchange="changeItemsPerPage()">
+                                        <option value="5">5 per page</option>
+                                        <option value="10" selected>10 per page</option>
+                                        <option value="25">25 per page</option>
+                                        <option value="50">50 per page</option>
+                                    </select>
+                                </div>
+                                <nav>
+                                    <ul class="pagination mb-0" id="pagination">
+                                        <!-- Pagination will be populated by JS -->
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add/Edit Transaction Section -->
+            <div id="add-transaction-section" class="section">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="mb-0 fw-bold"><i class="fas fa-plus-circle me-2"></i><span id="transaction-form-title">New Enterprise Transaction</span></h2>
+                            <p class="text-muted">Process a new financial transaction with full compliance</p>
+                        </div>
+                    </div>
+                    <form id="transaction-form">
+                        <input type="hidden" id="edit-transaction-id">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Transaction Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Date *</label>
+                                        <input type="date" class="form-control" id="transaction-date" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Type *</label>
+                                        <select class="form-select" id="transaction-type" required onchange="updateTypeFields()">
+                                            <option value="">Select Type</option>
+                                            <option value="MTS">Money Transfer Service (MTS)</option>
+                                            <option value="Cheque">Bank Cheque</option>
+                                            <option value="Forex Trade">Foreign Exchange Trade</option>
+                                            <option value="Company Receipt">Company Receipt</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Description *</label>
+                                        <input type="text" class="form-control" id="transaction-description" placeholder="Enter transaction description" required>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Amount *</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="transaction-amount" placeholder="0.00" step="0.01" min="0" required oninput="calculateUSDValue()">
+                                            <span class="input-group-text" id="amount-currency">USD</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Currency *</label>
+                                        <select class="form-select" id="transaction-currency" required onchange="updateCurrencyFields()">
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="JPY">JPY</option>
+                                            <option value="KES">KES</option>
+                                            <option value="UGX">UGX</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Exchange Rate</label>
+                                        <div class="input-group">
+                                            <input type="number" class="form-control" id="exchange-rate" placeholder="1.0000" step="0.0001" min="0" value="1" oninput="calculateUSDValue()">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="fetchLiveRate()"><i class="fas fa-sync-alt"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">USD Value</label>
+                                        <input type="number" class="form-control" id="usd-value" placeholder="0.00" step="0.01" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Status *</label>
+                                        <select class="form-select" id="transaction-status" required>
+                                            <option value="Pending">Pending</option>
+                                            <option value="Processing">Processing</option>
+                                            <option value="Completed">Completed</option>
+                                            <option value="Failed">Failed</option>
+                                            <option value="Cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Reference Number</label>
+                                        <input type="text" class="form-control" id="reference-number" readonly>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Priority</label>
+                                        <select class="form-select" id="transaction-priority">
+                                            <option value="Standard">Standard</option>
+                                            <option value="High">High</option>
+                                            <option value="Urgent">Urgent</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Assigned To</label>
+                                        <select class="form-select" id="assigned-to">
+                                            <!-- Will be populated by JS -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-12 mb-3">
+                                        <label class="form-label">Notes</label>
+                                        <textarea class="form-control" id="transaction-notes" rows="2" placeholder="Additional notes or comments"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Type-Specific Fields -->
+                        <div id="mts-fields" class="type-fields card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-money-bill-transfer me-2"></i>Money Transfer Service Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">MTS Reference Number</label>
+                                        <input type="text" class="form-control" id="mts-number" placeholder="MTS-2025-XXXX">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Sender Information</label>
+                                        <input type="text" class="form-control" id="mts-sender" placeholder="Sender name or company">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Receiver Information</label>
+                                        <input type="text" class="form-control" id="mts-receiver" placeholder="Recipient name or company">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Sender Account/IBAN</label>
+                                        <input type="text" class="form-control" id="mts-sender-account" placeholder="Account number or IBAN">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Receiver Account/IBAN</label>
+                                        <input type="text" class="form-control" id="mts-receiver-account" placeholder="Account number or IBAN">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="cheque-fields" class="type-fields card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-money-check me-2"></i>Bank Cheque Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Cheque Number</label>
+                                        <input type="text" class="form-control" id="cheque-number" placeholder="Cheque number">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Bank</label>
+                                        <input type="text" class="form-control" id="cheque-bank" placeholder="Issuing bank">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Branch</label>
+                                        <input type="text" class="form-control" id="cheque-branch" placeholder="Branch name">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Payee</label>
+                                        <input type="text" class="form-control" id="cheque-payee" placeholder="Payee name">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Clearing Date</label>
+                                        <input type="date" class="form-control" id="cheque-clearing-date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="forex-fields" class="type-fields card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Foreign Exchange Trade Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Base Currency</label>
+                                        <select class="form-select" id="forex-base">
+                                            <option value="">Select Base</option>
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="JPY">JPY</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Quote Currency</label>
+                                        <select class="form-select" id="forex-quote">
+                                            <option value="">Select Quote</option>
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="JPY">JPY</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Entry Rate</label>
+                                        <input type="number" class="form-control" id="forex-entry-rate" placeholder="0.0000" step="0.0001">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label class="form-label">Exit Rate</label>
+                                        <input type="number" class="form-control" id="forex-exit-rate" placeholder="0.0000" step="0.0001">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Position Size</label>
+                                        <input type="number" class="form-control" id="forex-position-size" placeholder="0.00">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Leverage</label>
+                                        <select class="form-select" id="forex-leverage">
+                                            <option value="">Select Leverage</option>
+                                            <option value="1:10">1:10</option>
+                                            <option value="1:50">1:50</option>
+                                            <option value="1:100">1:100</option>
+                                            <option value="1:200">1:200</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">P/L (USD)</label>
+                                        <input type="number" class="form-control" id="forex-pnl" placeholder="0.00" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="receipt-fields" class="type-fields card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-receipt me-2"></i>Company Receipt Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Receipt Number</label>
+                                        <input type="text" class="form-control" id="receipt-number" placeholder="Receipt number">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Issuer</label>
+                                        <input type="text" class="form-control" id="receipt-issuer" placeholder="Company or entity issuing receipt">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Category</label>
+                                        <select class="form-select" id="receipt-category">
+                                            <option value="">Select Category</option>
+                                            <option value="Sales">Sales</option>
+                                            <option value="Service">Service</option>
+                                            <option value="Investment">Investment</option>
+                                            <option value="Grant">Grant</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Payment Method</label>
+                                        <select class="form-select" id="receipt-payment-method">
+                                            <option value="">Select Method</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="Cheque">Cheque</option>
+                                            <option value="Bank Transfer">Bank Transfer</option>
+                                            <option value="Credit Card">Credit Card</option>
+                                            <option value="Mobile Money">Mobile Money</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Department</label>
+                                        <input type="text" class="form-control" id="receipt-department" placeholder="Department receiving payment">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attachments -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-paperclip me-2"></i>Attachments</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="file-attachment" onclick="document.getElementById('file-input').click();">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p class="mb-0">Click to upload or drag and drop</p>
+                                    <p class="text-muted small mb-0">Supports PDF, JPG, PNG (Max 5MB)</p>
+                                    <input type="file" id="file-input" class="d-none" multiple>
+                                </div>
+                                <div id="file-list" class="mt-3"></div>
+                            </div>
+                        </div>
+
+                        <!-- Security & Compliance -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="fas fa-shield-check me-2"></i>Security & Compliance</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="aml-check">
+                                            <label class="form-check-label" for="aml-check">AML Compliance Verified</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="kyc-check">
+                                            <label class="form-check-label" for="kyc-check">KYC Complete</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="audit-trail" checked>
+                                            <label class="form-check-label" for="audit-trail">Audit Trail Active</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-outline-secondary me-3" onclick="showMainSection('transactions-section')">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </button>
+                            <button type="button" class="btn btn-outline-primary me-3" onclick="duplicateTransaction()">
+                                <i class="fas fa-copy me-2"></i>Duplicate
+                            </button>
+                            <button type="button" class="btn btn-outline-primary me-3" onclick="saveAsDraft()">
+                                <i class="fas fa-save me-2"></i>Save as Draft
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submit-btn">
+                                <i class="fas fa-paper-plane me-2"></i>Process Transaction
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile-section" class="section">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="mb-0 fw-bold"><i class="fas fa-user-circle me-2"></i>Enterprise Profile</h2>
+                            <p class="text-muted">Manage your account and subscription details</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-id-card me-2"></i>Account Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Username</label>
+                                        <input type="text" class="form-control" id="profile-username" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="profile-email" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Role</label>
+                                        <input type="text" class="form-control" id="profile-role" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-key me-2"></i>License Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-control" id="profile-company" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">License Type</label>
+                                        <input type="text" class="form-control" id="profile-license" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Max Concurrent Users</label>
+                                        <input type="text" class="form-control" id="profile-max-users" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">API Rate Limit</label>
+                                        <input type="text" class="form-control" id="profile-api-limit" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management Section -->
+            <div id="user-management-section" class="section">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="mb-0 fw-bold"><i class="fas fa-users-cog me-2"></i>Team & User Management</h2>
+                            <p class="text-muted">Manage users and permissions within your enterprise</p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-user-plus me-2"></i>Add New User</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="add-user-form">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Username *</label>
+                                        <input type="text" class="form-control" id="new-username" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="new-email" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Role *</label>
+                                        <select class="form-select" id="new-role" required>
+                                            <option value="User">User</option>
+                                            <option value="Manager">Manager</option>
+                                            <option value="Administrator">Administrator</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Password *</label>
+                                        <input type="password" class="form-control" id="new-password" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Confirm Password *</label>
+                                        <input type="password" class="form-control" id="new-password-confirm" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus me-2"></i>Add User</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-users me-2"></i>Existing Users</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Username</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table-body">
+                                        <!-- Users will be populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collaboration Section -->
+            <div id="collaboration-section" class="section">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="mb-0 fw-bold"><i class="fas fa-users me-2"></i>Team Collaboration</h2>
+                            <p class="text-muted">Share information and communicate with your team</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-8 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-comments me-2"></i>Team Chat (Simulated)</h5>
+                                </div>
+                                <div class="card-body" style="height: 400px; overflow-y: auto;" id="chat-messages">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>This is a simulated chat. In a real enterprise system, this would connect to a backend messaging service.
+                                    </div>
+                                    <div class="d-flex mb-3">
+                                        <div class="bg-primary text-white rounded p-2 me-2" style="max-width: 70%;">
+                                            <small class="fw-bold">System Bot</small>
+                                            <p class="mb-0">Welcome to the LUME Enterprise Collaboration space!</p>
+                                            <small class="text-white-50">Just now</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="chat-input" placeholder="Type your message here...">
+                                        <button class="btn btn-primary" type="button" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 mb-4">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-share-alt me-2"></i>Shared Documents</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>Document sharing would be handled by a backend file storage system. This is a placeholder.
+                                    </div>
+                                    <ul class="list-group">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span><i class="fas fa-file-pdf text-danger me-2"></i>Q3 Financial Report.pdf</span>
+                                            <button class="btn btn-sm btn-outline-primary"><i class="fas fa-download"></i></button>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span><i class="fas fa-file-excel text-success me-2"></i>Budget 2026.xlsx</span>
+                                            <button class="btn btn-sm btn-outline-primary"><i class="fas fa-download"></i></button>
+                                        </li>
+                                    </ul>
+                                    <button class="btn btn-outline-secondary w-100 mt-3"><i class="fas fa-plus me-2"></i>Upload Document</button>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Shared Tasks</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>Task management would be handled by a backend system. This is a placeholder.
+                                    </div>
+                                    <ul class="list-group">
+                                        <li class="list-group-item">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="task1">
+                                                <label class="form-check-label" for="task1">Review Q3 payroll MTS</label>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="task2" checked>
+                                                <label class="form-check-label" for="task2">Verify AML for large forex trade</label>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports-section" class="section">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="mb-0 fw-bold"><i class="fas fa-chart-bar me-2"></i>Enterprise Reporting</h2>
+                            <p class="text-muted">Generate comprehensive financial and compliance reports</p>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Monthly Financial Report</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Select Month & Year</label>
+                                        <input type="month" class="form-control" id="report-month" value="">
+                                    </div>
+                                    <button class="btn btn-primary w-100" onclick="generateMonthlyReport()"><i class="fas fa-file-invoice-dollar me-2"></i>Generate Monthly Report</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-balance-scale me-2"></i>Compliance Reports</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Report Type</label>
+                                        <select class="form-select" id="compliance-report-type">
+                                            <option value="aml">AML Activity Report</option>
+                                            <option value="kyc">KYC Summary</option>
+                                            <option value="audit">Audit Trail</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Period</label>
+                                        <select class="form-select" id="compliance-report-period">
+                                            <option value="last_month">Last Month</option>
+                                            <option value="last_quarter">Last Quarter</option>
+                                            <option value="ytd">Year to Date</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-primary w-100" onclick="generateComplianceReport()"><i class="fas fa-file-contract me-2"></i>Generate Compliance Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Generated Reports</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Report Name</th>
+                                                    <th>Type</th>
+                                                    <th>Generated On</th>
+                                                    <th>Generated By</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="reports-table-body">
+                                                <!-- Reports will be populated by JS -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enterprise Configuration Section -->
+            <div id="enterprise-section" class="section">
+                <div class="py-4">
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h2 class="mb-0 fw-bold"><i class="fas fa-cogs me-2"></i>Enterprise Configuration</h2>
+                            <p class="text-muted">Manage your organization's settings and preferences</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-building me-2"></i>Company Profile</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-control" id="company-name" value="LUME Enterprise Client">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Address</label>
+                                        <textarea class="form-control" id="company-address" rows="2">123 Financial District, New York, NY 10001</textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Contact Email</label>
+                                        <input type="email" class="form-control" id="company-email" value="finance@enterprise.com">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="saveCompanyProfile()"><i class="fas fa-save me-2"></i>Save Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-sliders-h me-2"></i>System Preferences</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label class="form-label">Default Currency</label>
+                                        <select class="form-select" id="default-currency">
+                                            <option value="USD" selected>USD - US Dollar</option>
+                                            <option value="EUR">EUR - Euro</option>
+                                            <option value="GBP">GBP - British Pound</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Theme</label>
+                                        <select class="form-select" id="system-theme" onchange="applyTheme()">
+                                            <option value="light">Professional Light</option>
+                                            <option value="dark">Executive Dark</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="enable-notifications" checked>
+                                        <label class="form-check-label" for="enable-notifications">Enable System Notifications</label>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="saveSystemPreferences()"><i class="fas fa-save me-2"></i>Save Preferences</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Details Modal -->
+    <div class="modal fade" id="transactionModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-info-circle me-2"></i>Transaction Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="transaction-details">
+                    <!-- Details will be populated by JS -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="printTransaction()"><i class="fas fa-print me-2"></i>Print</button>
+                    <button type="button" class="btn btn-primary" onclick="exportTransaction()"><i class="fas fa-file-export me-2"></i>Export</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title"><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger">
+                        <i class="fas fa-shield-alt me-2"></i><strong>Security Warning:</strong> This action will permanently delete the transaction record and cannot be undone. Enterprise audit logs will retain this action.
+                    </div>
+                    <p>Are you sure you want to proceed with deletion?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete Transaction</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // --- Global State ---
+        let isLoggedIn = false;
+        let currentUser = null;
+        let currentTheme = 'light';
+        let transactions = [];
+        let filteredTransactions = [];
+        let currentPage = 1;
+        let itemsPerPage = 10;
+        let users = [];
+        let reports = [];
+        let chartInstances = {};
+
+        // --- Enhanced Sample Enterprise Data ---
+        const enterpriseLicense = {
+            tier: 'ENTERPRISE_PREMIUM',
+            features: ['Advanced Analytics', 'AI-Powered Insights', 'White-label Solution', '24/7 Enterprise Support', 'Custom Integrations', 'Compliance Suite', 'Multi-tenant Architecture']
+        };
+
+        const sampleUsers = [
+            { id: 1, username: 'enterprise_admin', email: 'admin@lume-enterprise.com', role: 'Administrator', password: 'SecurePass2025!' },
+            { id: 2, username: 'finance_manager', email: 'manager@lume-enterprise.com', role: 'Manager', password: 'FinancePass123!' },
+            { id: 3, username: 'accountant_user', email: 'accountant@lume-enterprise.com', role: 'User', password: 'AccPass456!' }
+        ];
+
+        const enterpriseTransactions = [
+            {
+                id: 1,
+                date: '2025-08-01',
+                type: 'MTS',
+                description: 'Quarterly salary disbursement to East African operations - 847 employees across 3 countries',
+                amount: 2800000000,
+                currency: 'UGX',
+                exchangeRate: 0.00027,
+                usdValue: 756000,
+                status: 'Completed',
+                referenceNumber: 'MTS-PAYROLL-Q3-2025',
+                priority: 'High',
+                assignedTo: 'finance_manager',
+                notes: 'Processed via bulk MTS service. All payments confirmed.',
+                compliance: { amlVerified: true, kycComplete: true, auditTrail: true },
+                typeSpecific: { mtsNumber: 'MTS-EA-2025-Q3-001', sender: 'LUME Enterprise HQ', receiver: 'East Africa Operations', senderAccount: 'LUME-HQ-USD-001', receiverAccount: 'LUME-EA-UGX-002' }
+            },
+            {
+                id: 2,
+                date: '2025-08-02',
+                type: 'Cheque',
+                description: 'Real estate investment - Premium office space acquisition in financial district',
+                amount: 15000000,
+                currency: 'USD',
+                exchangeRate: 1,
+                usdValue: 15000000,
+                status: 'Pending',
+                referenceNumber: 'CHQ-REALESTATE-2025-001',
+                priority: 'Critical',
+                assignedTo: 'enterprise_admin',
+                notes: 'Cheque #789456123 issued to Manhattan Properties LLC. Awaiting clearing date confirmation.',
+                compliance: { amlVerified: true, kycComplete: true, auditTrail: true },
+                typeSpecific: { chequeNumber: '789456123', bank: 'JPMorgan Chase Bank', branch: 'Wall Street Branch', payee: 'Manhattan Properties LLC', clearingDate: '2025-08-05' }
+            },
+            {
+                id: 3,
+                date: '2025-08-03',
+                type: 'Forex Trade',
+                description: 'EUR/USD position closure with profit booking',
+                amount: 5000000,
+                currency: 'EUR',
+                exchangeRate: 1.09,
+                usdValue: 5450000,
+                status: 'Completed',
+                referenceNumber: 'FOREX-EURUSD-2025-001',
+                priority: 'Standard',
+                assignedTo: 'accountant_user',
+                notes: 'Position opened on 2025-07-28. Profit of $46,511.63 realized.',
+                compliance: { amlVerified: true, kycComplete: true, auditTrail: true },
+                typeSpecific: { baseCurrency: 'EUR', quoteCurrency: 'USD', entryRate: 1.08, exitRate: 1.09, positionSize: 5000000, leverage: '1:50', pnl: 46511.63 }
+            },
+            {
+                id: 4,
+                date: '2025-08-04',
+                type: 'Company Receipt',
+                description: 'Payment received for Q3 consulting services from Global Tech Solutions Ltd.',
+                amount: 250000,
+                currency: 'USD',
+                exchangeRate: 1,
+                usdValue: 250000,
+                status: 'Completed',
+                referenceNumber: 'RCPT-CONSULTING-Q3-2025',
+                priority: 'Standard',
+                assignedTo: 'accountant_user',
+                notes: 'Invoice #INV-2025-0789 fully paid via bank transfer.',
+                compliance: { amlVerified: true, kycComplete: true, auditTrail: true },
+                typeSpecific: { receiptNumber: 'RCPT-2025-0789', issuer: 'Global Tech Solutions Ltd.', category: 'Service', paymentMethod: 'Bank Transfer', department: 'Consulting Services' }
+            }
+        ];
+
+        // --- Utility Functions ---
+        function showToast(message, type = 'info') {
+            const toastElement = document.getElementById('liveToast');
+            const toastBody = document.getElementById('toast-message');
+            const iconElement = toastElement.querySelector('.toast-header i');
+
+            toastBody.textContent = message;
+            iconElement.className = `fas fa-${getToastIcon(type)} text-${getToastColor(type)} me-2`;
+
+            if (typeof bootstrap !== 'undefined') {
+                const toast = new bootstrap.Toast(toastElement);
+                toast.show();
+            }
+        }
+
+        function getToastIcon(type) {
+            switch(type) {
+                case 'success': return 'check-circle';
+                case 'error': return 'exclamation-triangle';
+                case 'warning': return 'exclamation-triangle';
+                default: return 'info-circle';
+            }
+        }
+
+        function getToastColor(type) {
+            switch(type) {
+                case 'success': return 'success';
+                case 'error': return 'danger';
+                case 'warning': return 'warning';
+                default: return 'primary';
+            }
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        function formatFieldName(key) {
+            return key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+        }
+
+        function generateReferenceNumber() {
+            const prefix = 'LUME-ENT';
+            const timestamp = Date.now().toString().slice(-6);
+            const random = Math.random().toString(36).substring(2, 5).toUpperCase();
+            return `${prefix}-${timestamp}-${random}`;
+        }
+
+        function checkAmountRange(usdValue, filterValue) {
+            if (!usdValue) return false;
+            switch (filterValue) {
+                case '<1000': return usdValue < 1000;
+                case '1000-10000': return usdValue >= 1000 && usdValue <= 10000;
+                case '10000-100000': return usdValue >= 10000 && usdValue <= 100000;
+                case '>100000': return usdValue > 100000;
+                default: return true;
+            }
+        }
+
+        // --- Authentication & Navigation ---
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('#login-section, #register-section, #main-app');
+            sections.forEach(section => section.classList.remove('active'));
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                targetSection.classList.add('fade-in');
+            }
+        }
+
+        function showMainSection(sectionId) {
+            document.querySelectorAll('#main-app .section').forEach(s => s.classList.remove('active'));
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                targetSection.classList.add('fade-in');
+                
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                const correspondingLink = document.querySelector(`.nav-link[href="#"][onclick*="${sectionId}"]`);
+                if (correspondingLink) {
+                    correspondingLink.classList.add('active');
+                }
+
+                // Load data if necessary
+                if (sectionId === 'dashboard-section') {
+                    updateDashboard();
+                } else if (sectionId === 'transactions-section') {
+                    loadTransactionsTable();
+                } else if (sectionId === 'add-transaction-section') {
+                    resetTransactionForm();
+                } else if (sectionId === 'user-management-section') {
+                    loadUsersTable();
+                } else if (sectionId === 'reports-section') {
+                    loadReportsTable();
+                } else if (sectionId === 'profile-section') {
+                    populateProfileSection();
+                }
+            }
+        }
+
+        function showAddTransaction(type) {
+            resetTransactionForm();
+            if (type) {
+                document.getElementById('transaction-type').value = type;
+                updateTypeFields();
+            }
+            showMainSection('add-transaction-section');
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            currentUser = null;
+            document.getElementById('main-app').classList.remove('active');
+            document.getElementById('login-section').classList.add('active');
+            showToast('Enterprise session ended securely', 'info');
+        }
+
+        // --- Data Handling ---
+        function saveData() {
+            localStorage.setItem('lumeEnterpriseTransactions', JSON.stringify(transactions));
+            localStorage.setItem('lumeEnterpriseUsers', JSON.stringify(users));
+            localStorage.setItem('lumeEnterpriseReports', JSON.stringify(reports));
+            console.log('Enterprise data saved to localStorage');
+        }
+
+        function loadData() {
+            const storedTransactions = localStorage.getItem('lumeEnterpriseTransactions');
+            const storedUsers = localStorage.getItem('lumeEnterpriseUsers');
+            const storedReports = localStorage.getItem('lumeEnterpriseReports');
+
+            transactions = storedTransactions ? JSON.parse(storedTransactions) : [...enterpriseTransactions];
+            users = storedUsers ? JSON.parse(storedUsers) : [...sampleUsers];
+            reports = storedReports ? JSON.parse(storedReports) : [];
+
+            filteredTransactions = [...transactions];
+        }
+
+        function addTransaction(data) {
+            const newId = Math.max(0, ...transactions.map(t => t.id)) + 1;
+            const newTransaction = { id: newId, ...data };
+            transactions.push(newTransaction);
+            filteredTransactions = [...transactions]; // Reset filter
+            saveData();
+            if (document.getElementById('transactions-section').classList.contains('active')) {
+                loadTransactionsTable();
+            }
+        }
+
+        function updateTransaction(id, data) {
+            const index = transactions.findIndex(t => t.id === id);
+            if (index !== -1) {
+                transactions[index] = { ...transactions[index], ...data };
+                filteredTransactions = transactions.filter(t => filteredTransactions.includes(t)); // Update filtered list
+                saveData();
+                if (document.getElementById('transactions-section').classList.contains('active')) {
+                    loadTransactionsTable();
+                }
+            }
+        }
+
+        function deleteTransaction(id) {
+            transactions = transactions.filter(t => t.id !== id);
+            filteredTransactions = filteredTransactions.filter(t => t.id !== id);
+            saveData();
+            loadTransactionsTable();
+            showToast('Transaction deleted successfully', 'success');
+        }
+
+        function duplicateTransaction() {
+            const formData = getEnterpriseFormData();
+            if (!formData) return;
+            
+            // Remove ID, change ref number, set to pending
+            delete formData.id;
+            formData.referenceNumber = generateReferenceNumber();
+            formData.status = 'Pending';
+            formData.date = new Date().toISOString().split('T')[0];
+            
+            addTransaction(formData);
+            showToast('Transaction duplicated successfully', 'success');
+        }
+
+        function addUser(userData) {
+            const newId = Math.max(0, ...users.map(u => u.id)) + 1;
+            const newUser = { id: newId, ...userData };
+            users.push(newUser);
+            saveData();
+            if (document.getElementById('user-management-section').classList.contains('active')) {
+                loadUsersTable();
+            }
+            showToast(`User ${userData.username} added successfully`, 'success');
+        }
+
+        function deleteUser(userId) {
+             users = users.filter(u => u.id !== userId);
+            saveData();
+            loadUsersTable();
+            showToast('User deleted successfully', 'success');
+        }
+
+        function addReport(reportData) {
+            const newId = Math.max(0, ...reports.map(r => r.id)) + 1;
+            const newReport = { id: newId, ...reportData };
+            reports.push(newReport);
+            saveData();
+            if (document.getElementById('reports-section').classList.contains('active')) {
+                loadReportsTable();
+            }
+            showToast(`Report "${reportData.name}" generated successfully`, 'success');
+        }
+
+        // --- Transaction Form Handling ---
+        function getEnterpriseFormData() {
+            const typeElement = document.getElementById('transaction-type');
+            const type = typeElement ? typeElement.value : '';
+
+            let typeSpecific = {};
+            switch (type) {
+                case 'MTS':
+                    typeSpecific = {
+                        mtsNumber: document.getElementById('mts-number')?.value || '',
+                        sender: document.getElementById('mts-sender')?.value || '',
+                        receiver: document.getElementById('mts-receiver')?.value || '',
+                        senderAccount: document.getElementById('mts-sender-account')?.value || '',
+                        receiverAccount: document.getElementById('mts-receiver-account')?.value || ''
+                    };
+                    break;
+                case 'Cheque':
+                    typeSpecific = {
+                        chequeNumber: document.getElementById('cheque-number')?.value || '',
+                        bank: document.getElementById('cheque-bank')?.value || '',
+                        branch: document.getElementById('cheque-branch')?.value || '',
+                        payee: document.getElementById('cheque-payee')?.value || '',
+                        clearingDate: document.getElementById('cheque-clearing-date')?.value || ''
+                    };
+                    break;
+                case 'Forex Trade':
+                    typeSpecific = {
+                        baseCurrency: document.getElementById('forex-base')?.value || '',
+                        quoteCurrency: document.getElementById('forex-quote')?.value || '',
+                        entryRate: parseFloat(document.getElementById('forex-entry-rate')?.value) || 0,
+                        exitRate: parseFloat(document.getElementById('forex-exit-rate')?.value) || 0,
+                        positionSize: parseFloat(document.getElementById('forex-position-size')?.value) || 0,
+                        leverage: document.getElementById('forex-leverage')?.value || '',
+                        pnl: parseFloat(document.getElementById('forex-pnl')?.value) || 0
+                    };
+                    break;
+                case 'Company Receipt':
+                    typeSpecific = {
+                        receiptNumber: document.getElementById('receipt-number')?.value || '',
+                        issuer: document.getElementById('receipt-issuer')?.value || '',
+                        category: document.getElementById('receipt-category')?.value || '',
+                        paymentMethod: document.getElementById('receipt-payment-method')?.value || '',
+                        department: document.getElementById('receipt-department')?.value || ''
+                    };
+                    break;
+            }
+
+            return {
+                date: document.getElementById('transaction-date').value,
+                type: type,
+                description: document.getElementById('transaction-description').value,
+                amount: parseFloat(document.getElementById('transaction-amount').value) || 0,
+                currency: document.getElementById('transaction-currency').value,
+                exchangeRate: parseFloat(document.getElementById('exchange-rate').value) || 1,
+                usdValue: parseFloat(document.getElementById('usd-value').value) || 0,
+                status: document.getElementById('transaction-status').value,
+                referenceNumber: document.getElementById('reference-number').value,
+                priority: document.getElementById('transaction-priority').value || 'Standard',
+                assignedTo: document.getElementById('assigned-to').value || '',
+                notes: document.getElementById('transaction-notes').value || '',
+                compliance: {
+                    amlVerified: document.getElementById('aml-check')?.checked || false,
+                    kycComplete: document.getElementById('kyc-check')?.checked || false,
+                    auditTrail: document.getElementById('audit-trail')?.checked || false
+                },
+                typeSpecific: typeSpecific
+            };
+        }
+
+        function handleTransactionSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.classList.add('loading');
+            setTimeout(() => {
+                const editId = document.getElementById('edit-transaction-id').value;
+                const transactionData = getEnterpriseFormData();
+                if (editId) {
+                    updateTransaction(parseInt(editId), transactionData);
+                    showToast('Enterprise transaction updated successfully!', 'success');
+                } else {
+                    addTransaction(transactionData);
+                    showToast('Transaction processed and added to enterprise ledger!', 'success');
+                }
+                submitBtn.classList.remove('loading');
+                showMainSection('transactions-section');
+            }, 2000);
+        }
+
+        function saveAsDraft() {
+            showToast('Transaction saved as draft in enterprise system', 'info');
+            showMainSection('transactions-section');
+        }
+
+        function updateTypeFields() {
+            // Hide all type-specific fields first
+            document.querySelectorAll('.type-fields').forEach(field => {
+                field.style.display = 'none';
+            });
+
+            const type = document.getElementById('transaction-type').value;
+            let fieldToShow = '';
+            switch (type) {
+                case 'MTS':
+                    fieldToShow = 'mts-fields';
+                    break;
+                case 'Cheque':
+                    fieldToShow = 'cheque-fields';
+                    break;
+                case 'Forex Trade':
+                    fieldToShow = 'forex-fields';
+                    break;
+                case 'Company Receipt':
+                    fieldToShow = 'receipt-fields';
+                    break;
+                default:
+                    fieldToShow = '';
+            }
+
+            if (fieldToShow) {
+                document.getElementById(fieldToShow).style.display = 'block';
+            }
+        }
+
+        function populateEditForm(transaction) {
+            if (!transaction) return;
+            document.getElementById('edit-transaction-id').value = transaction.id;
+            document.getElementById('transaction-form-title').textContent = 'Edit Transaction';
+            document.getElementById('transaction-date').value = transaction.date;
+            document.getElementById('transaction-type').value = transaction.type;
+            document.getElementById('transaction-description').value = transaction.description;
+            document.getElementById('transaction-amount').value = transaction.amount;
+            document.getElementById('transaction-currency').value = transaction.currency;
+            document.getElementById('exchange-rate').value = transaction.exchangeRate;
+            document.getElementById('usd-value').value = transaction.usdValue;
+            document.getElementById('transaction-status').value = transaction.status;
+            document.getElementById('reference-number').value = transaction.referenceNumber;
+            document.getElementById('transaction-priority').value = transaction.priority || 'Standard';
+            document.getElementById('assigned-to').value = transaction.assignedTo || '';
+            document.getElementById('transaction-notes').value = transaction.notes || '';
+
+            if (transaction.compliance) {
+                document.getElementById('aml-check').checked = transaction.compliance.amlVerified || false;
+                document.getElementById('kyc-check').checked = transaction.compliance.kycComplete || false;
+                document.getElementById('audit-trail').checked = transaction.compliance.auditTrail || false;
+            }
+
+            updateTypeFields(); // Show the correct fields
+
+            // Populate type-specific fields
+            setTimeout(() => {
+                const typeSpecific = transaction.typeSpecific || {};
+                switch (transaction.type) {
+                    case 'MTS':
+                        document.getElementById('mts-number').value = typeSpecific.mtsNumber || '';
+                        document.getElementById('mts-sender').value = typeSpecific.sender || '';
+                        document.getElementById('mts-receiver').value = typeSpecific.receiver || '';
+                        document.getElementById('mts-sender-account').value = typeSpecific.senderAccount || '';
+                        document.getElementById('mts-receiver-account').value = typeSpecific.receiverAccount || '';
+                        break;
+                    case 'Cheque':
+                        document.getElementById('cheque-number').value = typeSpecific.chequeNumber || '';
+                        document.getElementById('cheque-bank').value = typeSpecific.bank || '';
+                        document.getElementById('cheque-branch').value = typeSpecific.branch || '';
+                        document.getElementById('cheque-payee').value = typeSpecific.payee || '';
+                        document.getElementById('cheque-clearing-date').value = typeSpecific.clearingDate || '';
+                        break;
+                    case 'Forex Trade':
+                        document.getElementById('forex-base').value = typeSpecific.baseCurrency || '';
+                        document.getElementById('forex-quote').value = typeSpecific.quoteCurrency || '';
+                        document.getElementById('forex-entry-rate').value = typeSpecific.entryRate || '';
+                        document.getElementById('forex-exit-rate').value = typeSpecific.exitRate || '';
+                        document.getElementById('forex-position-size').value = typeSpecific.positionSize || '';
+                        document.getElementById('forex-leverage').value = typeSpecific.leverage || '';
+                        document.getElementById('forex-pnl').value = typeSpecific.pnl || '';
+                        break;
+                    case 'Company Receipt':
+                        document.getElementById('receipt-number').value = typeSpecific.receiptNumber || '';
+                        document.getElementById('receipt-issuer').value = typeSpecific.issuer || '';
+                        document.getElementById('receipt-category').value = typeSpecific.category || '';
+                        document.getElementById('receipt-payment-method').value = typeSpecific.paymentMethod || '';
+                        document.getElementById('receipt-department').value = typeSpecific.department || '';
+                        break;
+                }
+            }, 100);
+
+            showMainSection('add-transaction-section');
+        }
+
+        function resetTransactionForm() {
+            document.getElementById('edit-transaction-id').value = '';
+            document.getElementById('transaction-form-title').textContent = 'New Enterprise Transaction';
+            document.getElementById('transaction-form').reset();
+            document.getElementById('reference-number').value = generateReferenceNumber();
+            document.getElementById('transaction-date').value = new Date().toISOString().split('T')[0];
+            
+            // Reset type-specific fields
+            document.querySelectorAll('.type-fields input, .type-fields select, .type-fields textarea').forEach(input => {
+                if (input.type === 'checkbox') {
+                    input.checked = false;
+                } else {
+                    input.value = '';
+                }
+            });
+            updateTypeFields();
+            
+            // Populate assigned-to dropdown
+            const assignedToSelect = document.getElementById('assigned-to');
+            assignedToSelect.innerHTML = '<option value="">Unassigned</option>';
+            users.forEach(user => {
+                const option = document.createElement('option');
+                option.value = user.username;
+                option.textContent = user.username;
+                assignedToSelect.appendChild(option);
+            });
+        }
+
+        // --- Filtering & Pagination ---
+        function applyFilters() {
+            const typeFilter = document.getElementById('filter-type')?.value || '';
+            const statusFilter = document.getElementById('filter-status')?.value || '';
+            const currencyFilter = document.getElementById('filter-currency')?.value || '';
+            const fromDate = document.getElementById('filter-from-date')?.value || '';
+            const toDate = document.getElementById('filter-to-date')?.value || '';
+            const amountFilter = document.getElementById('filter-amount')?.value || '';
+            const searchTerm = document.getElementById('search-input')?.value?.toLowerCase() || '';
+
+            filteredTransactions = transactions.filter(transaction => {
+                const matchesType = !typeFilter || transaction.type === typeFilter;
+                const matchesStatus = !statusFilter || transaction.status === statusFilter;
+                const matchesCurrency = !currencyFilter || transaction.currency === currencyFilter;
+                const matchesDateRange = (!fromDate || transaction.date >= fromDate) && (!toDate || transaction.date <= toDate);
+                const matchesAmount = !amountFilter || checkAmountRange(transaction.usdValue, amountFilter);
+                const matchesSearch = !searchTerm ||
+                    transaction.description.toLowerCase().includes(searchTerm) ||
+                    transaction.referenceNumber.toLowerCase().includes(searchTerm) ||
+                    transaction.type.toLowerCase().includes(searchTerm);
+
+                return matchesType && matchesStatus && matchesCurrency && matchesDateRange && matchesAmount && matchesSearch;
+            });
+
+            currentPage = 1; // Reset to first page after filtering
+            loadTransactionsTable();
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                loadTransactionsTable();
+            }
+        }
+
+        function changeItemsPerPage() {
+            const select = document.getElementById('items-per-page');
+            if (select) {
+                itemsPerPage = parseInt(select.value);
+                currentPage = 1;
+                loadTransactionsTable();
+            }
+        }
+
+        function updatePagination() {
+            const pagination = document.getElementById('pagination');
+            if (!pagination) return;
+
+            const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+            pagination.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            const prevLi = document.createElement('li');
+            prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+            prevLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage - 1}); return false;"><i class="fas fa-chevron-left"></i></a>`;
+            pagination.appendChild(prevLi);
+
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, currentPage + 2);
+
+            if (startPage > 1) {
+                const li = document.createElement('li');
+                li.className = 'page-item';
+                li.innerHTML = `<a class="page-link" href="#" onclick="changePage(1); return false;">1</a>`;
+                pagination.appendChild(li);
+
+                if (startPage > 2) {
+                    const ellipsis = document.createElement('li');
+                    ellipsis.className = 'page-item disabled';
+                    ellipsis.innerHTML = `<span class="page-link">...</span>`;
+                    pagination.appendChild(ellipsis);
+                }
+            }
+
+            for (let i = startPage; i <= endPage; i++) {
+                const li = document.createElement('li');
+                li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+                li.innerHTML = `<a class="page-link" href="#" onclick="changePage(${i}); return false;">${i}</a>`;
+                pagination.appendChild(li);
+            }
+
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    const ellipsis = document.createElement('li');
+                    ellipsis.className = 'page-item disabled';
+                    ellipsis.innerHTML = `<span class="page-link">...</span>`;
+                    pagination.appendChild(ellipsis);
+                }
+
+                const li = document.createElement('li');
+                li.className = 'page-item';
+                li.innerHTML = `<a class="page-link" href="#" onclick="changePage(${totalPages}); return false;">${totalPages}</a>`;
+                pagination.appendChild(li);
+            }
+
+            const nextLi = document.createElement('li');
+            nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+            nextLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage + 1}); return false;"><i class="fas fa-chevron-right"></i></a>`;
+            pagination.appendChild(nextLi);
+        }
+
+        function loadTransactionsTable() {
+            const tbody = document.getElementById('transactions-table-body');
+            if (!tbody) return;
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageTransactions = filteredTransactions.slice(startIndex, endIndex);
+
+            let html = '';
+            pageTransactions.forEach(transaction => {
+                html += `
+                    <tr>
+                        <td>${formatDate(transaction.date)}</td>
+                        <td><span class="badge bg-primary">${transaction.type}</span></td>
+                        <td>${transaction.description.substring(0, 50)}${transaction.description.length > 50 ? '...' : ''}</td>
+                        <td>${transaction.amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td>${transaction.currency}</td>
+                        <td>$${transaction.usdValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td><span class="status-badge status-${transaction.status.toLowerCase()}">${transaction.status}</span></td>
+                        <td><code>${transaction.referenceNumber}</code></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="viewTransaction(${transaction.id})"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-secondary me-1" onclick="populateEditForm(${JSON.stringify(transaction).replace(/"/g, '&quot;')})"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="showDeleteConfirmation(${transaction.id})"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html || '<tr><td colspan="9" class="text-center">No transactions found.</td></tr>';
+            updatePagination();
+        }
+
+        // --- User Management ---
+        function loadUsersTable() {
+            const tbody = document.getElementById('users-table-body');
+            if (!tbody) return;
+
+            let html = '';
+            users.forEach(user => {
+                html += `
+                    <tr>
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td><span class="badge bg-info">${user.role}</span></td>
+                        <td><span class="badge bg-success">Active</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-secondary me-1"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(${user.id})"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html || '<tr><td colspan="5" class="text-center">No users found.</td></tr>';
+        }
+
+        function handleAddUser(e) {
+            e.preventDefault();
+            const username = document.getElementById('new-username').value;
+            const email = document.getElementById('new-email').value;
+            const role = document.getElementById('new-role').value;
+            const password = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('new-password-confirm').value;
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match!', 'error');
+                return;
+            }
+
+            // Basic check for existing user
+            if (users.some(u => u.username === username || u.email === email)) {
+                showToast('Username or email already exists!', 'error');
+                return;
+            }
+
+            addUser({ username, email, role, password }); // In a real app, never store plain text passwords
+            document.getElementById('add-user-form').reset();
+        }
+
+        // --- Profile Section ---
+        function populateProfileSection() {
+            if (!currentUser) return;
+            document.getElementById('profile-username').value = currentUser.username;
+            document.getElementById('profile-email').value = currentUser.email;
+            document.getElementById('profile-role').value = currentUser.role;
+            document.getElementById('profile-company').value = "LUME Enterprise Client";
+            document.getElementById('profile-license').value = "Enterprise Premium ($200,000 USD)";
+            document.getElementById('profile-max-users').value = "Unlimited";
+            document.getElementById('profile-api-limit').value = "100,000 requests/hour";
+            document.getElementById('current-user-display').textContent = currentUser.username;
+        }
+
+        // --- Reports ---
+        function loadReportsTable() {
+            const tbody = document.getElementById('reports-table-body');
+            if (!tbody) return;
+
+            let html = '';
+            reports.forEach(report => {
+                html += `
+                    <tr>
+                        <td>${report.name}</td>
+                        <td>${report.type}</td>
+                        <td>${formatDate(report.generatedOn)}</td>
+                        <td>${report.generatedBy}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary me-1"><i class="fas fa-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html || '<tr><td colspan="5" class="text-center">No reports generated yet.</td></tr>';
+        }
+
+        function generateMonthlyReport() {
+            const monthYear = document.getElementById('report-month').value;
+            if (!monthYear) {
+                showToast('Please select a month and year.', 'warning');
+                return;
+            }
+
+            const [year, month] = monthYear.split('-');
+            const monthName = new Date(year, month - 1).toLocaleString('default', { month: 'long' });
+            
+            const reportData = {
+                name: `Monthly Financial Report - ${monthName} ${year}`,
+                type: 'Financial',
+                generatedOn: new Date().toISOString().split('T')[0],
+                generatedBy: currentUser ? currentUser.username : 'System'
+            };
+            addReport(reportData);
+        }
+
+        function generateComplianceReport() {
+            const type = document.getElementById('compliance-report-type').value;
+            const period = document.getElementById('compliance-report-period').value;
+            let typeName = '';
+            switch(type) {
+                case 'aml': typeName = 'AML Activity'; break;
+                case 'kyc': typeName = 'KYC Summary'; break;
+                case 'audit': typeName = 'Audit Trail'; break;
+            }
+            let periodName = '';
+            switch(period) {
+                case 'last_month': periodName = 'Last Month'; break;
+                case 'last_quarter': periodName = 'Last Quarter'; break;
+                case 'ytd': periodName = 'Year to Date'; break;
+            }
+
+            const reportData = {
+                name: `${typeName} Report (${periodName})`,
+                type: 'Compliance',
+                generatedOn: new Date().toISOString().split('T')[0],
+                generatedBy: currentUser ? currentUser.username : 'System'
+            };
+            addReport(reportData);
+        }
+
+        // --- Collaboration ---
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chat-messages');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            const messageHtml = `
+                <div class="d-flex justify-content-end mb-3">
+                    <div class="bg-primary text-white rounded p-2" style="max-width: 70%;">
+                        <small class="fw-bold">${currentUser ? currentUser.username : 'You'}</small>
+                        <p class="mb-0">${message}</p>
+                        <small class="text-white-50">${timeString}</small>
+                    </div>
+                </div>
+            `;
+            messagesContainer.insertAdjacentHTML('beforeend', messageHtml);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            input.value = '';
+
+            // Simulate a reply after a short delay
+            setTimeout(() => {
+                const replyHtml = `
+                    <div class="d-flex mb-3">
+                        <div class="bg-secondary text-white rounded p-2 me-2" style="max-width: 70%;">
+                            <small class="fw-bold">System Bot</small>
+                            <p class="mb-0">Message received. This is a simulated reply.</p>
+                            <small class="text-white-50">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.insertAdjacentHTML('beforeend', replyHtml);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 2000);
+        }
+
+        // --- Transaction Details Modal ---
+        function viewTransaction(id) {
+            const transaction = transactions.find(t => t.id === id);
+            if (!transaction) return;
+
+            let detailsHtml = `
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6 class="text-primary mb-3">Transaction Information</h6>
+                        <table class="table table-borderless">
+                            <tr><td class="fw-bold">Date:</td><td>${formatDate(transaction.date)}</td></tr>
+                            <tr><td class="fw-bold">Type:</td><td><span class="badge bg-primary">${transaction.type}</span></td></tr>
+                            <tr><td class="fw-bold">Reference:</td><td><code>${transaction.referenceNumber}</code></td></tr>
+                            <tr><td class="fw-bold">Priority:</td><td><span class="badge bg-info">${transaction.priority || 'Standard'}</span></td></tr>
+                            <tr><td class="fw-bold">Assigned To:</td><td>${transaction.assignedTo || 'Unassigned'}</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-primary mb-3">Financial Details</h6>
+                        <table class="table table-borderless">
+                            <tr><td class="fw-bold">Amount:</td><td>${transaction.amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${transaction.currency}</td></tr>
+                            <tr><td class="fw-bold">Exchange Rate:</td><td>1 ${transaction.currency} = ${transaction.exchangeRate} USD</td></tr>
+                            <tr><td class="fw-bold">USD Value:</td><td>$${transaction.usdValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td></tr>
+                            <tr><td class="fw-bold">Status:</td><td><span class="status-badge status-${transaction.status.toLowerCase()}">${transaction.status}</span></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h6 class="text-primary mb-3">Description</h6>
+                        <p>${transaction.description}</p>
+                    </div>
+                </div>
+                ${transaction.notes ? `<div class="row mb-4"><div class="col-12"><h6 class="text-primary mb-3">Notes</h6><p>${transaction.notes}</p></div></div>` : ''}
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h6 class="text-primary mb-3">Compliance Status</h6>
+                        <div class="row">
+                            <div class="col-md-4">${transaction.compliance.amlVerified ? '<span class="badge bg-success">AML Verified</span>' : '<span class="badge bg-danger">AML Pending</span>'}</div>
+                            <div class="col-md-4">${transaction.compliance.kycComplete ? '<span class="badge bg-success">KYC Complete</span>' : '<span class="badge bg-danger">KYC Pending</span>'}</div>
+                            <div class="col-md-4">${transaction.compliance.auditTrail ? '<span class="badge bg-success">Audit Trail Active</span>' : '<span class="badge bg-secondary">No Audit Trail</span>'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (transaction.typeSpecific && Object.keys(transaction.typeSpecific).length > 0) {
+                detailsHtml += '<div class="row"><div class="col-12"><h6 class="text-secondary mb-3">Type-Specific Details</h6>';
+                detailsHtml += '<div class="bg-light p-3 rounded"><div class="row">';
+                let fieldCount = 0;
+                for (const [key, value] of Object.entries(transaction.typeSpecific)) {
+                    if (value !== null && value !== undefined && value !== '') {
+                        detailsHtml += `<div class="col-md-6 mb-2"><strong>${formatFieldName(key)}:</strong> ${value}</div>`;
+                        fieldCount++;
+                    }
+                }
+                if (fieldCount === 0) {
+                    detailsHtml += '<div class="col-12"><p class="text-muted mb-0">No additional details available.</p></div>';
+                }
+                detailsHtml += '</div></div></div></div>';
+            }
+
+            const detailsContainer = document.getElementById('transaction-details');
+            if (detailsContainer) {
+                detailsContainer.innerHTML = detailsHtml;
+            }
+
+            if (typeof bootstrap !== 'undefined') {
+                const modal = new bootstrap.Modal(document.getElementById('transactionModal'));
+                modal.show();
+            }
+        }
+
+        function showDeleteConfirmation(id) {
+            const deleteBtn = document.getElementById('confirm-delete-btn');
+            if (deleteBtn) {
+                deleteBtn.onclick = () => {
+                    deleteTransaction(id);
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
+                    if (modal) modal.hide();
+                };
+            }
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+
+        // --- Dashboard ---
+        function updateDashboard() {
+            const totalTransactions = transactions.length;
+            const completedTransactions = transactions.filter(t => t.status === 'Completed').length;
+            const pendingTransactions = transactions.filter(t => t.status === 'Pending' || t.status === 'Processing').length;
+            const totalValue = transactions.reduce((sum, t) => sum + (t.usdValue || 0), 0);
+
+            document.getElementById('dashboard-total-transactions').textContent = totalTransactions.toLocaleString();
+            document.getElementById('dashboard-completed-transactions').textContent = completedTransactions.toLocaleString();
+            document.getElementById('dashboard-pending-transactions').textContent = pendingTransactions.toLocaleString();
+            document.getElementById('dashboard-total-value').textContent = `$${totalValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            renderCharts();
+            updateActivityFeed();
+        }
+
+        function getVolumeData() {
+            const last30Days = [];
+            const today = new Date();
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                last30Days.push(date.toISOString().split('T')[0]);
+            }
+            const dailyVolumes = last30Days.map(date => {
+                return transactions.filter(t => t.date === date).reduce((sum, t) => sum + (t.usdValue || 0), 0);
+            });
+            return {
+                labels: last30Days.map(date => {
+                    const d = new Date(date);
+                    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                }),
+                 dailyVolumes
+            };
+        }
+
+        function getGlobalDistributionData() {
+            const regions = { 'North America': 0, 'Europe': 0, 'Africa': 0, 'Asia': 0, 'South America': 0, 'Oceania': 0 };
+            // This is simulated data for the example
+            regions['North America'] = 35;
+            regions['Europe'] = 30;
+            regions['Asia'] = 20;
+            regions['Africa'] = 5;
+            regions['South America'] = 7;
+            regions['Oceania'] = 3;
+            return regions;
+        }
+
+        function renderCharts() {
+            const volumeCtx = document.getElementById('volumeChart');
+            const distributionCtx = document.getElementById('distributionChart');
+
+            if (volumeCtx && distributionCtx) {
+                const volumeData = getVolumeData();
+                const distributionData = getGlobalDistributionData();
+
+                // Destroy existing charts if they exist
+                if (chartInstances.volumeChart) chartInstances.volumeChart.destroy();
+                if (chartInstances.distributionChart) chartInstances.distributionChart.destroy();
+
+                       // Volume Chart
+        chartInstances.volumeChart = new Chart(volumeCtx, {
+            type: 'line',
+            data: {
+                labels: volumeData.labels,
+                datasets: [{
+                    label: 'Transaction Volume (USD)',
+                    data: volumeData.data, // ✅ Fixed this line
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 2,
+                    pointRadius: 3,
+                    pointBackgroundColor: '#3b82f6',
+                    fill: true,
+                    tension: 0.4
+                }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                titleColor: '#ffffff',
+                                bodyColor: '#ffffff',
+                                borderColor: '#1e3a8a',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + (value / 1000000).toFixed(1) + 'M';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+               // Distribution Chart
+chartInstances.distributionChart = new Chart(distributionCtx, {
+    type: 'doughnut',
+    data: {
+        labels: Object.keys(distributionData),
+        datasets: [{
+            data: Object.values(distributionData),
+            backgroundColor: [
+                '#1e3a8a',
+                '#3b82f6',
+                '#60a5fa',
+                '#93c5fd',
+                '#bfdbfe',
+                '#dbeafe'
+            ],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+            }
+        },
+        cutout: '70%'
+    }
+});
+            }
+        }
+
+
+        function updateActivityFeed() {
+            const feed = document.getElementById('activity-feed');
+            if (!feed) return;
+
+            const activities = [
+                { icon: 'fas fa-check-circle text-success', message: 'MTS transfer MTS-PAYROLL-Q3-2025 completed successfully', time: 'Just now' },
+                { icon: 'fas fa-shield-check text-primary', message: 'AML verification completed for transaction CHQ-REALESTATE-2025-001', time: '2 minutes ago' },
+                { icon: 'fas fa-chart-line text-info', message: 'Forex position EUR/USD closed with +$46,511 profit', time: '5 minutes ago' },
+                { icon: 'fas fa-bell text-warning', message: 'Large transaction alert: $15M real estate payment pending approval', time: '8 minutes ago' },
+                { icon: 'fas fa-user-plus text-info', message: 'New user accountant_user added to the system', time: '15 minutes ago' }
+            ];
+
+            let feedHtml = '';
+            activities.forEach(activity => {
+                feedHtml += `
+                    <div class="d-flex align-items-start mb-3 p-3 rounded" style="background: var(--card-color); border-left: 4px solid var(--primary-color);">
+                        <i class="${activity.icon} me-3 mt-1"></i>
+                        <div class="flex-grow-1">
+                            <div class="fw-medium">${activity.message}</div>
+                            <small class="text-muted">${activity.time}</small>
+                        </div>
+                    </div>
+                `;
+            });
+            feed.innerHTML = feedHtml;
+        }
+
+        // --- Currency & Exchange Rate ---
+        function updateCurrencyFields() {
+            const currency = document.getElementById('transaction-currency').value;
+            const exchangeRateInput = document.getElementById('exchange-rate');
+            const amountCurrency = document.getElementById('amount-currency');
+
+            if (amountCurrency) {
+                amountCurrency.textContent = currency;
+            }
+
+            // In a real app, you would fetch the live rate from an API
+            const mockRates = { 'USD': 1, 'EUR': 0.92, 'GBP': 0.79, 'JPY': 148.5, 'KES': 120, 'UGX': 3700 };
+            if (exchangeRateInput && mockRates[currency]) {
+                exchangeRateInput.value = mockRates[currency];
+                calculateUSDValue();
+            }
+        }
+
+        function fetchLiveRate() {
+            const btn = event.target.closest('button');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            setTimeout(() => {
+                updateCurrencyFields(); // Simulate fetching and updating
+                btn.innerHTML = originalHtml;
+                showToast('Live exchange rate updated', 'success');
+            }, 1500);
+        }
+
+        function calculateUSDValue() {
+            const amountInput = document.getElementById('transaction-amount');
+            const rateInput = document.getElementById('exchange-rate');
+            const usdValueInput = document.getElementById('usd-value');
+
+            if (!amountInput || !rateInput || !usdValueInput) return;
+
+            const amount = parseFloat(amountInput.value) || 0;
+            const rate = parseFloat(rateInput.value) || 1;
+            const usdValue = amount * rate;
+
+            usdValueInput.value = usdValue.toFixed(2);
+        }
+
+        // --- Export & Print ---
+        function exportTransactions() {
+            const btn = event.target.closest('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Generating Export...';
+            setTimeout(() => {
+                const csvContent = generateCSV();
+                downloadCSV(csvContent, 'lume-enterprise-transactions.csv');
+                btn.innerHTML = originalText;
+                showToast('Enterprise transaction data exported successfully', 'success');
+            }, 2000);
+        }
+
+        function generateCSV() {
+            const headers = ['Date', 'Type', 'Description', 'Amount', 'Currency', 'USD Value', 'Status', 'Reference', 'Priority', 'Assigned To'];
+            const rows = [headers.join(',')];
+            filteredTransactions.forEach(t => {
+                const row = [
+                    t.date,
+                    t.type,
+                    `"${t.description}"`, // Quote description to handle commas
+                    t.amount,
+                    t.currency,
+                    t.usdValue,
+                    t.status,
+                    t.referenceNumber,
+                    t.priority,
+                    t.assignedTo
+                ];
+                rows.push(row.join(','));
+            });
+            return rows.join('\n');
+        }
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", filename);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function printTransaction() {
+            window.print();
+        }
+
+        function exportTransaction() {
+            showToast('Transaction exported to enterprise reporting system', 'success');
+        }
+
+        function saveFilterPreset() {
+            showToast('Filter preset saved to enterprise profile', 'success');
+        }
+
+        // --- Theme ---
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            applyTheme();
+        }
+
+        function applyTheme() {
+            document.body.setAttribute('data-theme', currentTheme);
+            const themeIcon = document.getElementById('theme-icon');
+            if (themeIcon) {
+                themeIcon.className = currentTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            }
+            
+            // Save theme preference
+            localStorage.setItem('lumeEnterpriseTheme', currentTheme);
+        }
+
+        // --- Enterprise Configuration ---
+        function saveCompanyProfile() {
+            showToast('Company profile updated successfully', 'success');
+        }
+
+        function saveSystemPreferences() {
+            const theme = document.getElementById('system-theme').value;
+            currentTheme = theme;
+            applyTheme();
+            showToast('System preferences saved successfully', 'success');
+        }
+
+        // --- Authentication Handlers ---
+        function handleEnterpriseLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                isLoggedIn = true;
+                currentUser = user;
+                document.getElementById('login-section').classList.remove('active');
+                document.getElementById('register-section').classList.remove('active');
+                document.getElementById('main-app').classList.add('active');
+                showMainSection('dashboard-section');
+                showToast(`Welcome back, ${user.username}!`, 'success');
+                updateDashboard();
+                startRealTimeUpdates();
+                populateProfileSection();
+            } else {
+                showToast('Invalid enterprise credentials. Please contact your system administrator.', 'error');
+            }
+        }
+
+        function handleEnterpriseRegister(e) {
+            e.preventDefault();
+            const companyName = document.getElementById('reg-company').value;
+            const licenseKey = document.getElementById('reg-license').value;
+            const adminUsername = document.getElementById('reg-username').value;
+            const adminPassword = document.getElementById('reg-password').value;
+            
+            if (licenseKey.startsWith('LUME-ENT-')) {
+                // Add the first admin user
+                addUser({ username: adminUsername, email: `${adminUsername}@${companyName.replace(/\s+/g, '').toLowerCase()}.com`, role: 'Administrator', password: adminPassword });
+                
+                showToast(`Enterprise license validated for ${companyName}! Your $200,000 subscription is now active. Admin user created.`, 'success');
+                showSection('login-section');
+            } else {
+                showToast('Invalid enterprise license key. Please contact sales for assistance.', 'error');
+            }
+        }
+
+        // --- Initialization & Event Listeners ---
+        function setupFormHandlers() {
+            document.getElementById('login-form')?.addEventListener('submit', handleEnterpriseLogin);
+            document.getElementById('register-form')?.addEventListener('submit', handleEnterpriseRegister);
+            document.getElementById('transaction-form')?.addEventListener('submit', handleTransactionSubmit);
+            document.getElementById('add-user-form')?.addEventListener('submit', handleAddUser);
+            
+            // Set default report month
+            const today = new Date();
+            const firstDayOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+            document.getElementById('report-month').value = firstDayOfMonth.toISOString().slice(0, 7);
+        }
+
+        function setupEnterpriseFeatures() {
+            // Setup keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && isLoggedIn) {
+                    switch(e.key) {
+                        case '1':
+                            e.preventDefault();
+                            showMainSection('dashboard-section');
+                            break;
+                        case '2':
+                            e.preventDefault();
+                            showMainSection('transactions-section');
+                            break;
+                        case '3':
+                            e.preventDefault();
+                            showMainSection('add-transaction-section');
+                            break;
+                        case 'e':
+                            e.preventDefault();
+                            exportTransactions();
+                            break;
+                    }
+                }
+            });
+            
+            // Chat input handler
+            document.getElementById('chat-input')?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+        }
+
+        function startRealTimeUpdates() {
+            // Simulate real-time activity feed updates
+            setInterval(() => {
+                if (isLoggedIn) {
+                    updateActivityFeed();
+                }
+            }, 10000); // Update every 10 seconds for demo
+
+            // Simulate real-time data updates (e.g., status changes)
+            setTimeout(() => {
+                if (isLoggedIn) {
+                    simulateRealTimeUpdates();
+                }
+            }, 15000);
+        }
+
+        function simulateRealTimeUpdates() {
+            if (!isLoggedIn) return;
+
+            // Randomly update transaction statuses (for demo purposes)
+            setTimeout(() => {
+                const pendingTransactions = transactions.filter(t => t.status === 'Processing');
+                if (pendingTransactions.length > 0) {
+                    const randomTransaction = pendingTransactions[Math.floor(Math.random() * pendingTransactions.length)];
+                    randomTransaction.status = 'Completed';
+                    saveData(); // Save the change
+                    if (document.getElementById('transactions-section').classList.contains('active')) {
+                        loadTransactionsTable();
+                    }
+                    showToast(`Transaction ${randomTransaction.referenceNumber} completed`, 'success');
+                }
+                simulateRealTimeUpdates(); // Re-schedule
+            }, 30000); // Check every 30 seconds for demo
+        }
+
+        // --- Main Initialization ---
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            setupFormHandlers();
+            setupEnterpriseFeatures();
+            
+            // Apply saved theme or default
+            const savedTheme = localStorage.getItem('lumeEnterpriseTheme');
+            if (savedTheme) {
+                currentTheme = savedTheme;
+                applyTheme();
+                document.getElementById('system-theme').value = savedTheme;
+            } else {
+                applyTheme();
+            }
+            
+            // Set initial date for new transaction form
+            document.getElementById('transaction-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('reference-number').value = generateReferenceNumber();
+            
+            // Load initial table data if on transactions page
+            setTimeout(() => {
+                if (isLoggedIn) {
+                    applyFilters();
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
